@@ -22,12 +22,14 @@ int	main(int argc, char **argv)
     ft_bzero(&ps, sizeof(t_push_swap));
 	if (ft_parse_input(&flags, &ps.a, argc, argv) == -1)
 		ft_error(&ps);
+	if (ft_is_sorted(&ps.a))
+		return (0);
 	flags.bench_info.disorder = ft_disorder(&ps.a, 0, 0);
 	flags.bench_info.strategy = ft_set_strategy(&flags);
 	//ft_print_list(&ps.a);
-	printf("\nsize: %d\n", ps.a.size);
+	//printf("\nsize: %d\n", ps.a.size);
 	ft_push_swap(&ps, &flags);
 	//ft_print_list(&ps.a);
-	printf("sorted: %s\n", ft_is_sorted(&ps.a) ? "yes" : "no");
+	//printf("sorted: %s\n", ft_is_sorted(&ps.a) ? "yes" : "no");
 	return (0);
 }

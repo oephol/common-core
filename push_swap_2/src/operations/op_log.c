@@ -12,13 +12,13 @@ static t_op_node	*ft_new_op_node(t_operation op)
 	return(new);
 }
 
-t_op_node	*ft_append_log(t_op_log *log, t_operation op)
+int	ft_append_log(t_op_log *log, t_operation op)
 {
 	t_op_node	*node;
 
 	node = ft_new_op_node(op);
 	if (!node)
-		return (NULL);
+		return (-1);
 	if (!log->head)
 	{
 		log->head = node;
@@ -29,7 +29,7 @@ t_op_node	*ft_append_log(t_op_log *log, t_operation op)
 		log->tail->next = node;
 		log->tail = node;
 	}
-	return (node);
+	return (1);
 }
 
 void	ft_clear_log(t_op_log *log)

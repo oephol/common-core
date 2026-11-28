@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:50:27 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/11/27 23:04:51 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/11/28 21:19:02 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,8 +82,8 @@ static int	ft_exist_dup(t_stack *a, int n)
 
 int	ft_parse_input(t_flags *flags, t_stack *a, int ac, char **av)
 {
-	int	n;
-	int	i;
+	long	n;
+	int		i;
 
 	i = 1;
 	while (i < ac && (av[i][0] == '-' && av[i][1] == '-'))
@@ -95,7 +95,7 @@ int	ft_parse_input(t_flags *flags, t_stack *a, int ac, char **av)
 	while (i < ac)
 	{
 		n = ft_atoi(av[i]);
-		if (!ft_is_number(av[i]) || ft_exist_dup(a, n))
+		if (!ft_is_number(av[i]) || n > 2147483647 || n < -2147483648 || ft_exist_dup(a, n))
 			return (-1);
 		ft_push_bottom(a, ft_new_node(n));
 		i++;

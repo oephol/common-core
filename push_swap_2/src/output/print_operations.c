@@ -2,7 +2,7 @@
 
 static void	ft_print_op(t_operation op)
 {
-	char *const arr[11] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"};
+	const char arr[11][4] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"};
 	int			i;
 	
 	i = 0;
