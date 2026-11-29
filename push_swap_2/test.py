@@ -23,6 +23,12 @@ COMBINE = {
     ("sa", "sb"): "ss",
     ("sb", "sa"): "ss",
 
+	("ss", "sa"): "sb",
+	("sa", "ss"): "sb",
+
+	("ss", "sb"): "sa",
+	("sa", "ss"): "sa",
+
     ("ra", "rb"): "rr",
     ("rb", "ra"): "rr",
 

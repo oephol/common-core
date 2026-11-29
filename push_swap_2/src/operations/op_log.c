@@ -55,12 +55,14 @@ void	ft_delone_op(t_op_log *log, t_op_node *todel)
 	if (node == todel)
 	{
 		free (todel);
-		log->head = NULL;
+		log->head = node->next;
 		log->tail = NULL;
 		return ;
 	}
 	while (node->next != todel)
 		node = node->next;
+	node->next = todel->next;
+	if (log->tail == todel)
+		log->tail = node;
 	free(todel);
-	log->tail = node;
 }
