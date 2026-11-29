@@ -55,6 +55,7 @@ void	ft_sort_turk(t_push_swap *ps)
 		ft_op_pb(ps);
 	}
 	ft_sort_top_three(ps);
+	//ft_sort_three(ps);
 	while (ps->b.size != 0)
 	{
 		ft_min_to_top(ps);

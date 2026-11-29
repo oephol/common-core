@@ -46,7 +46,7 @@ int	ft_optimise_rotate(t_op_log *log, t_operation *op);
 int	ft_optimise_rev_rot(t_op_log *log, t_operation *op);
 
 //log operations
-t_op_node	*ft_append_log(t_op_log *log, t_operation op);
+int			ft_append_log(t_op_log *log, t_operation op);
 void		ft_clear_log(t_op_log *log);
 void		ft_delone_op(t_op_log *log, t_op_node *todel);
 
@@ -66,6 +66,8 @@ int 	ft_is_sorted(t_stack *stack);
 t_node	*ft_get_max(t_stack *stack);
 t_node	*ft_get_min(t_stack *stack);
 int		ft_get_position(t_stack *stack, t_node *node);
+void	ft_sort_three(t_push_swap *ps);
+
 // utils
 void		ft_free_all(t_push_swap *ps, int status);
 void		ft_error(t_push_swap *ps);

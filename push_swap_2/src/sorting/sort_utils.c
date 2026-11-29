@@ -72,3 +72,30 @@ t_node	*ft_get_min(t_stack *stack)
 	}
 	return (min);
 }
+
+void	ft_sort_three(t_push_swap *ps)
+{
+	int	a;
+	int	b;
+	int	c;
+
+	a = ps->a.head->value;
+	b = ps->a.head->next->value;
+	c = ps->a.head->prev->value;
+	if (a > b && b < c && a > c)
+		ft_op_ra(ps);
+	if (a > b && b > c)
+	{
+		ft_op_sa(ps);
+		ft_op_rra(ps);
+	}
+	if (b > c && c > a)
+	{
+		ft_op_rra(ps);
+		ft_op_sa(ps);
+	}
+	if (a < b && a > c)
+		ft_op_rra(ps);
+	if (a > b && a < c)
+		ft_op_sa(ps);
+}
