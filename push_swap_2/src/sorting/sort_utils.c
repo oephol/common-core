@@ -99,3 +99,29 @@ void	ft_sort_three(t_push_swap *ps)
 	if (a > b && a < c)
 		ft_op_sa(ps);
 }
+
+void	ft_set_index(t_stack *stack)
+{
+	t_node	*node;
+	t_node	*temp;
+	int		i;
+	int		j;
+
+	if (!stack || !stack->head)
+		return ;
+	node = stack->head;
+	i = 0;
+	while (i++ < stack->size)
+	{
+		node->index = 0;
+		temp = stack->head;
+		j = 0;
+		while (j++ < stack->size)
+		{
+			if (temp->value < node->value)
+				node->index++;
+			temp = temp->next;
+		}
+		node = node->next;
+	}
+}

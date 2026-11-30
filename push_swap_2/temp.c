@@ -8,12 +8,15 @@ void	ft_print_list(t_stack *s)
 
 	i = 0;
 	node = s->head;
+	if (!node)
+		printf("\n");
 	printf("[");
-	while (i < s->size && node)
+	while (i < s->size - 1)
 	{
 		printf("%d, ", node->value);
 		node = node->next;
 		i++;
 	}
-	printf("]\n");
+	if (node)
+		printf("%d]\n", node->value);
 }

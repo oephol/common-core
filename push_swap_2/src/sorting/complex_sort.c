@@ -1,55 +1,6 @@
 #include "./../../push_swap.h"
 
-// void	quick_sort_a(t_push_swap *ps, int size)
-// {
-// 	int	push;
-// 	int	i;
-// 	int	pivot;
-
-// 	i = 0;
-// 	push = 0;
-// 	pivot = ps->a.head->prev->value; //change to median
-// 	while (i < size)
-// 	{
-// 		if (ps->a.head->value < pivot)
-// 		{
-// 			ft_op_pb(ps);
-// 			push++;
-// 		}
-// 		else
-// 			ft_op_ra(ps);
-// 		i++;
-// 	}
-// 	quick_sort_a()
-// }
-
-void	ft_set_index(t_stack *stack)
-{
-	t_node	*node;
-	t_node	*temp;
-	int		i;
-	int		j;
-
-	if (!stack || !stack->head)
-		return ;
-	node = stack->head;
-	i = 0;
-	while (i++ < stack->size)
-	{
-		node->index = 0;
-		temp = stack->head;
-		j = 0;
-		while (j++ < stack->size)
-		{
-			if (temp->value < node->value)
-				node->index++;
-			temp = temp->next;
-		}
-		node = node->next;
-	}
-}
-
-int	ft_get_max_bits(int n)
+static int	ft_get_max_bits(int n)
 {
 	int	i;
 
@@ -62,7 +13,7 @@ int	ft_get_max_bits(int n)
 	return (i);
 }
 
-int	ft_get_bit(int n, int pos)
+static int	ft_get_bit(int n, int pos)
 {
 	unsigned int	u = (unsigned int)n;
 
@@ -77,7 +28,6 @@ void ft_radix_sort(t_push_swap *ps)
 	int i;
 	int j;
 
-	ft_set_index(&ps->a);
 	n = ft_get_max_bits(ps->a.size);
 	i = 0;
 	while (i < n)
