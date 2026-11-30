@@ -13,10 +13,10 @@ void	ft_print_list(t_stack *s)
 	printf("[");
 	while (i < s->size - 1)
 	{
-		printf("%d, ", node->value);
+		printf("%d, ", node->index);
 		node = node->next;
 		i++;
 	}
 	if (node)
-		printf("%d]\n", node->value);
+		printf("%d]\n", node->index);
 }
