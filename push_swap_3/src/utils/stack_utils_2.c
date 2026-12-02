@@ -38,7 +38,6 @@ void    ft_reverse_rotate(t_stack *stack)
         temp = temp->next;
     node = temp->next;
     temp->next = NULL;
+    stack->size--;
     ft_push_top(stack, node);
-    stack->size--;
-    stack->size--;
 }

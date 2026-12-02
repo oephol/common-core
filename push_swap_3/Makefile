@@ -13,7 +13,7 @@ OUTPUT = src/output/print_bench.c \
 		src/output/print_ops.c \
 		src/output/print_utils.c
 
-SORT = src/sort/medium_algo.c \
+SORT = src/sort/medium_sort.c \
 		src/sort/simple_algo.c \
 		src/sort/simple_sort.c \
 		src/sort/sort_utils.c \

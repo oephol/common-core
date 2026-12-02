@@ -40,8 +40,6 @@ int main(int ac, char *av[])
         return (ft_error_msg(&pack));
     ft_set_indexes(&(pack.a));
     disorder = ft_get_disorder(&pack.a);
-	printf("dis: %f\n", disorder);
-	// printf("dis: %d\n", pack.a.size);
 	ft_execute_strategy(mode, &pack, disorder);
     //ft_print_ops(&pack.ops);
 	ft_print_bench(&pack.ops, mode.strategy, disorder);

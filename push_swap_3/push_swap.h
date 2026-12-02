@@ -136,13 +136,16 @@ int 			ft_stack_pivot(t_stack *a);
 int 			ft_stack_is_sorted(t_node *a);
 void 			ft_selection_sort(t_pack *pack);
 void	ft_insertion_sort(t_pack *pack);
+int	ft_get_position(t_stack *stack, int min_index);
+void	ft_max_to_top(t_pack *pack, int max);
 ////
 ////medium
-int 			ft_sqrt(int nbr);
-void   			ft_chunk_a(t_pack *pack, int chunk_size);
-int 			ft_stack_max_pos(t_stack *b);
-void   			ft_sort_in_b(t_pack *pack);
+//int 			ft_sqrt(int nbr);
+//void   			ft_chunk_a(t_pack *pack, int chunk_size);
+//int 			ft_stack_max_pos(t_stack *b);
+//void   			ft_sort_in_b(t_pack *pack);
 void   			ft_chunk_sort(t_pack *pack);
+
 ////
 ////complex
 void ft_radix_sort(t_pack *pack);

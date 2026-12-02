@@ -13,16 +13,16 @@ float	ft_get_disorder(t_stack *stack)
 	while (temp1->next)
 	{
 		temp2 = temp1->next;
-		pairs++;
 		while (temp2)
 		{
+			pairs++;
 			if (temp1->val > temp2->val)
 				mistakes++;
 			temp2 = temp2->next;
 		}
 		temp1 = temp1->next;
 	}
-	return ((float)pairs / mistakes);
+	return ((float)mistakes / pairs);
 }
 
 void	ft_free_all(t_pack *pack)
