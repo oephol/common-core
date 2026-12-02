@@ -18,14 +18,14 @@ int ft_is_sorted(t_stack *stack)
     return (1);
 }
 
-int	ft_get_position(t_stack *stack, t_node *node)
+int	ft_get_position(t_stack *stack, int min_index)
 {
 	int		pos;
 	t_node	*temp;
 
 	pos = 1;
 	temp = stack->head;
-	while (temp != node)
+	while (temp->index != min_index && pos < stack->size)
 	{
 		pos++;
 		temp = temp->next;

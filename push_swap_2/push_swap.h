@@ -62,11 +62,13 @@ void	ft_sort_top_three(t_push_swap *ps);
 void	ft_sort_turk(t_push_swap *ps);
 void 	ft_radix_sort(t_push_swap *ps);
 void	ft_chunk_sort(t_push_swap *ps);
+void	ft_insertion_sort(t_push_swap *ps);
+
 //sorting utils
 int 	ft_is_sorted(t_stack *stack);
 t_node	*ft_get_max(t_stack *stack);
 t_node	*ft_get_min(t_stack *stack);
-int		ft_get_position(t_stack *stack, t_node *node);
+int		ft_get_position(t_stack *stack, int min_index);
 void	ft_sort_three(t_push_swap *ps);
 void	ft_set_index(t_stack *stack);
 

@@ -8,7 +8,7 @@ void    ft_push_swap(t_push_swap *ps, t_flags *flags)
 		return ;
 	}
 	else if (flags->bench_info.strategy == 1)
-		ft_sort_turk(ps);
+		ft_insertion_sort(ps);
 	else if (flags->bench_info.strategy == 2)
 		ft_chunk_sort(ps);
 	else

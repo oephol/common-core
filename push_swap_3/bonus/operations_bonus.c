@@ -1,0 +1,27 @@
+#include "checker_bonus.h"
+
+void	ft_swap_swap(t_stack *a, t_stack *b)
+{
+	ft_swap(a);
+	ft_swap(b);
+}
+
+void	ft_pop_push(t_stack *s1, t_stack *s2)
+{
+	t_node	*node;
+
+	node = ft_pop(s1);
+	ft_push_top(s2, node);
+}
+
+void	ft_revrot_revrot(t_stack *a, t_stack *b)
+{
+	ft_reverse_rotate(a);
+	ft_reverse_rotate(b);
+}
+
+void	ft_rotate_rotate(t_stack *a, t_stack *b)
+{
+	ft_rotate(a);
+	ft_rotate(b);
+}

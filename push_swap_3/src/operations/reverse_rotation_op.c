@@ -1,0 +1,23 @@
+#include "./../../push_swap.h"
+
+void	ft_op_rra(t_pack *pack)
+{
+	if (ft_append_ops(&pack->ops, RRA) == MALLOC_ERROR)
+		ft_exit_error(pack);
+	ft_reverse_rotate(&pack->a);
+}
+
+void	ft_op_rrb(t_pack *pack)
+{
+	if (ft_append_ops(&pack->ops, RRB) == MALLOC_ERROR)
+		ft_exit_error(pack);
+	ft_reverse_rotate(&pack->b);
+}
+
+void	ft_op_rrr(t_pack *pack)
+{
+	if (ft_append_ops(&pack->ops, RRR) == MALLOC_ERROR)
+		ft_exit_error(pack);
+	ft_reverse_rotate(&pack->a);
+	ft_reverse_rotate(&pack->b);
+}
