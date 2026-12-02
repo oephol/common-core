@@ -10,9 +10,9 @@ float	ft_get_disorder(t_stack *stack)
 	temp1 = stack->head;
 	pairs = 0;
 	mistakes = 0;
-	while (temp1)
+	while (temp1->next)
 	{
-		temp2 = stack->head;
+		temp2 = temp1->next;
 		pairs++;
 		while (temp2)
 		{
@@ -22,7 +22,7 @@ float	ft_get_disorder(t_stack *stack)
 		}
 		temp1 = temp1->next;
 	}
-	return ((float)mistakes / pairs);
+	return ((float)pairs / mistakes);
 }
 
 void	ft_free_all(t_pack *pack)

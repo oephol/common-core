@@ -15,10 +15,13 @@ OUTPUT = src/output/print_bench.c \
 
 SORT = src/sort/medium_algo.c \
 		src/sort/simple_algo.c \
+		src/sort/simple_sort.c \
+		src/sort/sort_utils.c \
 		src/sort/complex_algo.c
 
 UTILS = src/utils/op_track_utils.c \
 		src/utils/stack_utils.c \
+		src/utils/stack_utils_2.c \
 		src/utils/utils.c
 	
 SRC_BONUS = bonus/checker_bonus.c \

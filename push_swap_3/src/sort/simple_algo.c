@@ -1,4 +1,4 @@
-# include "push_swap.c"
+#include "./../../push_swap.h"
 
 int ft_stack_min_pos(t_stack *a)
 {
@@ -59,7 +59,7 @@ void ft_selection_sort(t_pack *pack)
 
     while ((pack->a).size)
     {
-        if (ft_stack_is_sorted(&pack->a))
+        if (ft_stack_is_sorted(pack->a.head))
             break ;
         min_pos = ft_stack_min_pos(&(pack->a));
         if (min_pos > (pack->a).size / 2)
