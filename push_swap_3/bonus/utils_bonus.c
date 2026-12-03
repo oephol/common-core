@@ -24,35 +24,34 @@ char	*ft_read_input(void)
 	return (line);
 }
 
-void	ft_free_all(t_stack *a, t_stack *b)
+void	ft_free_all(t_node **a, t_node **b)
 {
 	ft_clear_stack(a);
 	ft_clear_stack(b);
 }
 
-void	ft_error(t_stack *a, t_stack *b)
+void	ft_error(t_node **a, t_node **b)
 {
 	ft_free_all(a, b);
 	write(2, "Error\n", 6);
 	exit(EXIT_FAILURE);
 }
 
-void	ft_exit_error(t_stack *a, t_stack *b)
+void	ft_exit_error(t_node **a, t_node **b)
 {
 	ft_free_all(a, b);
 	exit(EXIT_FAILURE);
 }
 
-int	ft_is_sorted(t_stack *a)
+int	ft_is_sorted(t_node *a)
 {
-	t_node	*node;
-
-	node = a->head;
-	while (node && node->next)
+	if (!a)
+		return (1);
+	while (a->next)
 	{
-		if (node->val > node->next->val)
+		if (a->val > a->next->val)
 			return (0);
-		node = node->next;
+		a = a->next;
 	}
 	return (1);
 }

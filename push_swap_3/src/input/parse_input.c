@@ -82,15 +82,16 @@ int ft_parse_args(t_stack *a, t_mode *mode, char *av[], int ac)
     {
         if (av[i][0] == '-' && av[i][1] == '-')
         {
-            if (ft_flags_checker(av[i], mode) == ERROR)
+            if (ft_flags_checker(av[i++], mode) == ERROR)
                 return (ERROR);
-            i++;
         }
         else
             break;
     }
-    if (mode->strategy == 0)
-        mode->strategy = ADAPTIVE;
+	if (mode->strategy == 0)
+		mode->strategy = ADAPTIVE;
+	if (i == ac)
+		return (ERROR);
     while (i < ac)
     {
         n = ft_atoi(av[i++]);

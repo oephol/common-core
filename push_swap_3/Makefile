@@ -13,14 +13,17 @@ OUTPUT = src/output/print_bench.c \
 		src/output/print_ops.c \
 		src/output/print_utils.c
 
-SORT = src/sort/medium_sort.c \
+SORT = src/sort/medium_algo.c \
 		src/sort/simple_algo.c \
+		src/sort/complex_algo.c \
+		src/sort/medium_sort.c \
 		src/sort/simple_sort.c \
-		src/sort/sort_utils.c \
-		src/sort/complex_algo.c
+		src/sort/complex_sort.c	\
+		src/sort/sort_utils.c
 
 UTILS = src/utils/op_track_utils.c \
 		src/utils/stack_utils.c \
+		src/utils/stack_utils_2.c \
 		src/utils/stack_utils_2.c \
 		src/utils/utils.c
 	

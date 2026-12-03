@@ -5,7 +5,6 @@
 # include <unistd.h>
 # include <limits.h>
 
-# include <stdio.h> ////////////////////////////////////////////////////
 # define SA 0
 # define SB 1
 # define SS 2
@@ -21,40 +20,35 @@
 # define MALLOC_ERROR -1
 # define SUCCESS 1
 # define ERROR -1
+
 typedef struct s_node
 {
 	int				val;
 	struct s_node	*next;
 }			t_node;
 
-typedef struct s_stack
-{
-	t_node	*head;
-	int		size;
-}			t_stack;
-
 // input
-int			ft_parse_input(t_stack *a, t_stack *b, int ac, char **av);
+int			ft_parse_input(t_node **a, t_node **b, int ac, char **av);
 
-// stack operations/utils
-t_node		*ft_pop(t_stack *a);
+// head operations/utils
+t_node		*ft_pop(t_node **head);
+void		ft_push_top(t_node **head, t_node *node);
 t_node  	*ft_new_node(int val);
-int 		ft_push_bottom(t_stack *stack, t_node *node);
-int 		ft_push_top(t_stack *stack, t_node *node);
-void		ft_clear_stack(t_stack *stack);
-void		ft_swap(t_stack *stack);
-void    	ft_rotate(t_stack *stack);
-void		ft_pop_push(t_stack *s1, t_stack *s2);
-void    	ft_reverse_rotate(t_stack *stack);
-void		ft_swap_swap(t_stack *a, t_stack *b);
-void		ft_revrot_revrot(t_stack *a, t_stack *b);
-void		ft_rotate_rotate(t_stack *a, t_stack *b);
+int 		ft_push_bottom(t_node **head, t_node *node);
+void		ft_clear_stack(t_node **head);
+void		ft_swap(t_node **head);
+void    	ft_rotate(t_node **head);
+void		ft_pop_push(t_node **s1, t_node **s2);
+void    	ft_reverse_rotate(t_node **head);
+void		ft_swap_swap(t_node **a, t_node **b);
+void		ft_revrot_revrot(t_node **a, t_node **b);
+void		ft_rotate_rotate(t_node **a, t_node **b);
 
 //utils 
-void		ft_free_all(t_stack *a, t_stack *b);
-void		ft_exit_error(t_stack *a, t_stack *b);
-void		ft_error(t_stack *a, t_stack *b);
+void		ft_free_all(t_node **a, t_node **b);
+void		ft_exit_error(t_node **a, t_node **b);
+void		ft_error(t_node **a, t_node **b);
 char		*ft_read_input(void);
-int			ft_is_sorted(t_stack *a);
+int			ft_is_sorted(t_node *a);
 
 #endif

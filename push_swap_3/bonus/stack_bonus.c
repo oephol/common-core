@@ -1,16 +1,15 @@
 #include "checker_bonus.h"
 
-t_node *ft_pop(t_stack *a)
+t_node *ft_pop(t_node **head)
 {
-    t_node *tmp;
+    t_node *temp;
 
-    if (!a->head)
+    if (!head || !*head)
         return (NULL);
-    tmp = a->head;
-    a->head = a->head->next;
-    tmp->next = NULL; 
-    a->size--;
-    return (tmp);
+    temp = *head;
+    *head = (*head)->next;
+    temp->next = NULL; 
+    return (temp);
 }
 
 t_node  *ft_new_node(int val)
@@ -25,35 +24,34 @@ t_node  *ft_new_node(int val)
     return (new);
 }
 
-int ft_push_bottom(t_stack *stack, t_node *node)
+int ft_push_bottom(t_node **head, t_node *node)
 {
-    t_node  *tmp;
+    t_node  *temp;
 
-    if (!node)
+    if (!node || !head)
         return (MALLOC_ERROR);
-    if (!stack->head)
+    if (!*head)
     {
-        stack->head = node;
-        stack->size++;
+        *head = node;
         return (SUCCESS);
     }
-    tmp = stack->head;
-    while (tmp->next)
-        tmp = tmp->next;
-    tmp->next = node;
-    stack->size++;
+    temp = *head;
+    while (temp->next)
+        temp = temp->next;
+    temp->next = node;
     return (SUCCESS);
 }
 
-void	ft_clear_stack(t_stack *stack)
+void	ft_clear_stack(t_node **head)
 {
 	t_node	*node;
 	
-	while (stack->head)
+	if (head)
+		return ;
+	while (*head)
 	{
-		node = stack->head;
-		stack->head = node->next;
+		node = *head;
+		*head = node->next;
 		free(node);
 	}
-	stack->size = 0;
 }

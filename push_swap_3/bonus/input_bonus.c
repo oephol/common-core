@@ -10,16 +10,13 @@ int ft_strcmp(char *str1, char *str2)
     return ((unsigned char)str1[i] - (unsigned char)str2[i]);
 }
 
-int	ft_is_duplicate(t_stack *a, int n)
+int	ft_is_duplicate(t_node *a, int n)
 {
-	t_node	*temp;
-
-	temp = a->head;
-	while (temp)
+	while (a)
 	{
-		if (n == temp->val)
+		if (n == a->val)
 			return (1);
-		temp = temp->next;
+		a = a->next;
 	}
 	return (0);
 }
@@ -64,7 +61,7 @@ static int	ft_check_op(char *op)
 	return (ERROR);
 }
 
-int	ft_do_op(t_stack *a, t_stack *b, char *op)
+int	ft_do_op(t_node **a, t_node **b, char *op)
 {
 	if (ft_check_op(op) == SA)
 		ft_swap(a);
@@ -93,7 +90,7 @@ int	ft_do_op(t_stack *a, t_stack *b, char *op)
 	return (SUCCESS);
 }
 
-int	ft_parse_input(t_stack *a, t_stack *b, int ac, char **av)
+int	ft_parse_input(t_node **a, t_node **b, int ac, char **av)
 {
 	int		i;
 	long	n;
@@ -104,7 +101,7 @@ int	ft_parse_input(t_stack *a, t_stack *b, int ac, char **av)
 	while (i < ac)
     {
         n = ft_atoi(av[i]);
-        if (n == LONG_MAX || ft_is_duplicate(a, n))
+        if (n == LONG_MAX || ft_is_duplicate(*a, n))
             return (ERROR);
         ft_push_bottom(a, ft_new_node(n));
 		i++;

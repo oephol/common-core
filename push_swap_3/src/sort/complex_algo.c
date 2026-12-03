@@ -39,7 +39,7 @@ void ft_radix_sort(t_pack *pack)
 				ft_op_pb(pack);
 			j--;
 		}
-		while (pack->b.size != 0)
+		while (pack->b.size)
 			ft_op_pa(pack);
 		i++;
 	}

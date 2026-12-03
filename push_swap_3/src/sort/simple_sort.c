@@ -1,7 +1,5 @@
 #include "./../../push_swap.h"
 
-/// @brief /oussama insertion with ~30Kop for 500
-
 int	ft_get_position(t_stack *stack, int min_index)
 {
 	int		pos;
@@ -34,12 +32,6 @@ void	ft_max_to_top(t_pack *pack, int max)
 	}
 }
 
-//void	ft_cheapest(t_pack *pack)
-//{
-//	t_node	*node;
-
-//	node = node
-//}
 
 void	ft_insertion_sort(t_pack *pack)
 {

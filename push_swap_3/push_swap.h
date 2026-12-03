@@ -22,18 +22,14 @@
 
 // @brief: modes
 
+# define CANCEL -1
+# define ADD	1
 # define ERROR -1
 
 # define SIMPLE 1
 # define MEDIUM 2
 # define COMPLEX 3
 # define ADAPTIVE 4
-# define DEFAULT ADAPTIVE
-
-# define BENCH_SIMPLE 	5
-# define BENCH_MEDIUN 	6
-# define BENCH_ADAPTIVE 7
-# define BENCH_DEFAULT	8
 
 # define MALLOC_ERROR -1
 # define SUCCESS 1
@@ -79,27 +75,22 @@ typedef struct s_pack
 }						t_pack;
 //
 
-// input/parse_input
-int						ft_strcmp(char *str1, char *str2);
-long					ft_atoi(char *str);
-int						ft_flags_checker(char *s, t_mode *mode);
-int 					ft_parse_args(t_stack *a, t_mode *mode, char *av[], int ac);
+// input
+int				ft_strcmp(char *str1, char *str2);
+int 			ft_parse_args(t_stack *a, t_mode *mode, char *av[], int ac);
 
 //operations
-void					ft_op_sa(t_pack *pack);
-void					ft_op_sb(t_pack *pack);
-void					ft_op_ss(t_pack *pack);
-void					ft_op_pa(t_pack *pack);
-void					ft_op_pb(t_pack *pack);
-void					ft_op_ra(t_pack *pack);
-void					ft_op_rb(t_pack *pack);
-void					ft_op_rr(t_pack *pack);
-void					ft_op_rra(t_pack *pack);
-void					ft_op_rrb(t_pack *pack);
-void					ft_op_rrr(t_pack *pack);
-
-//sorting_utils
-void			ft_set_indexes(t_stack *stack);
+void			ft_op_sa(t_pack *pack);
+void			ft_op_sb(t_pack *pack);
+void			ft_op_ss(t_pack *pack);
+void			ft_op_pa(t_pack *pack);
+void			ft_op_pb(t_pack *pack);
+void			ft_op_ra(t_pack *pack);
+void			ft_op_rb(t_pack *pack);
+void			ft_op_rr(t_pack *pack);
+void			ft_op_rra(t_pack *pack);
+void			ft_op_rrb(t_pack *pack);
+void			ft_op_rrr(t_pack *pack);
 
 //ops track 
 int				ft_append_ops(t_op_track *ops, int op);
@@ -107,6 +98,7 @@ void			ft_clear_ops(t_op_track *ops);
 
 // output
 void			ft_print_ops(t_op_track *ops);
+void			ft_pop_back_op(t_op_track *ops);
 void			ft_print_bench(t_op_track *ops, int strategy, float disorder);
 
 //outpu utils
@@ -130,27 +122,32 @@ void    		ft_rotate(t_stack *stack);
 void    		ft_reverse_rotate(t_stack *stack);
 
 // sort
-////simple
+//simple
 int 			ft_stack_min_pos(t_stack *a);
-int 			ft_stack_pivot(t_stack *a);
-int 			ft_stack_is_sorted(t_node *a);
+int 			ft_stack_is_sorted(t_stack *a);
 void 			ft_selection_sort(t_pack *pack);
-void	ft_insertion_sort(t_pack *pack);
-int	ft_get_position(t_stack *stack, int min_index);
-void	ft_max_to_top(t_pack *pack, int max);
-////
-////medium
-//int 			ft_sqrt(int nbr);
-//void   			ft_chunk_a(t_pack *pack, int chunk_size);
-//int 			ft_stack_max_pos(t_stack *b);
-//void   			ft_sort_in_b(t_pack *pack);
-void   			ft_chunk_sort(t_pack *pack);
 
-////
-////complex
-void ft_radix_sort(t_pack *pack);
-////
+//simple 2
+int				ft_get_position(t_stack *stack, int min_index);
+void			ft_max_to_top(t_pack *pack, int max);
+void			ft_insertion_sort(t_pack *pack);
 
-//
+//medium
+void    		ft_chunk_sort(t_pack *pack);
+
+//complex
+int				ft_pivot_in_range(t_node *a, int range);
+int				ft_part_a(t_pack *pack, int size);
+int				ft_part_b(t_pack *pack, int size);
+void			ft_quick_sort_b(t_pack *pack, int size);
+void    		ft_quick_sort_a(t_pack *pack, int size);
+
+//complex 2
+void 			ft_radix_sort(t_pack *pack);
+
+//sort utils
+int				ft_is_sorted(t_stack *a);
+void			ft_sort_three(t_pack *pack);
+void			ft_set_indexes(t_stack *stack);
 
 #endif

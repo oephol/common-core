@@ -21,7 +21,7 @@ static void	ft_print_strategy(int strategy, float disorder)
 		write(2, "adaptive / ", 11);
 		if (disorder < 0.2)
 			ft_print_complexity(1);
-		else if (disorder <= 0.2 && disorder < 0.5)
+		else if (disorder >= 0.2 && disorder < 0.5)
 			ft_print_complexity(2);
 		else
 			ft_print_complexity(3);

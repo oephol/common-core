@@ -2,7 +2,11 @@
 
 static  void    ft_execute_strategy(t_mode mode, t_pack *pack, float disorder)
 {
-    if (mode.strategy == SIMPLE)
+	if (ft_is_sorted(&pack->a))
+		return ;
+	if (pack->a.size <= 3)
+		ft_sort_three(pack);
+    else if (mode.strategy == SIMPLE)
         ft_insertion_sort(pack);
     else if (mode.strategy == MEDIUM)
         ft_chunk_sort(pack);
@@ -41,7 +45,7 @@ int main(int ac, char *av[])
     ft_set_indexes(&(pack.a));
     disorder = ft_get_disorder(&pack.a);
 	ft_execute_strategy(mode, &pack, disorder);
-    //ft_print_ops(&pack.ops);
+    ft_print_ops(&pack.ops);
 	ft_print_bench(&pack.ops, mode.strategy, disorder);
 	return	(0);
 }

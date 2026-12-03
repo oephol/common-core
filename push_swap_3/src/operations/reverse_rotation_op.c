@@ -20,4 +20,4 @@ void	ft_op_rrr(t_pack *pack)
 		ft_exit_error(pack);
 	ft_reverse_rotate(&pack->a);
 	ft_reverse_rotate(&pack->b);
-}
+} 
